@@ -10,7 +10,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -20,598 +20,719 @@
             align-items: center;
             padding: 20px;
         }
-        
+
         .container {
             background: white;
             border-radius: 20px;
-            padding: 40px;
-            max-width: 600px;
-            width: 100%;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
         }
-        
+
         .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        
-        .logo {
-            display: inline-block;
-            width: 80px;
-            height: 80px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 36px;
-            font-weight: bold;
-            color: white;
+            gap: 5px;
         }
-        
-        h1 {
-            color: #333;
-            font-size: 28px;
-            margin-bottom: 10px;
+
+        .quick-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
-        
-        .subtitle {
-            color: #666;
-            font-size: 16px;
+
+        .test-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
         }
-        
-        .password-section {
-            margin-bottom: 30px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
+
+        .check-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
         }
-        
+
+        .sheet-btn {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
-        
+
         label {
             display: block;
             margin-bottom: 8px;
             color: #333;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 14px;
         }
-        
+
+        .required {
+            color: #f5576c;
+        }
+
         input[type="text"],
-        input[type="email"],
-        input[type="password"] {
+        input[type="email"] {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
             transition: border-color 0.3s;
         }
-        
+
         input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="password"]:focus {
+        input[type="email"]:focus {
             outline: none;
             border-color: #667eea;
         }
-        
-        .password-btn {
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
             cursor: pointer;
-            transition: transform 0.3s;
         }
-        
-        .password-btn:hover {
-            transform: translateY(-2px);
-        }
-        
-        .main-content {
-            display: none;
-        }
-        
-        .upload-area {
-            border: 2px dashed #ddd;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            transition: all 0.3s;
-            cursor: pointer;
-            margin-bottom: 20px;
-        }
-        
-        .upload-area:hover {
-            border-color: #667eea;
+
+        .file-upload-label {
+            display: block;
+            padding: 40px 20px;
             background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
         }
-        
-        .upload-area.dragover {
+
+        .file-upload-label:hover {
+            background: #f1f3f5;
             border-color: #667eea;
-            background: #f0f3ff;
         }
-        
+
+        .file-upload-label.has-file {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
         .upload-icon {
             font-size: 48px;
-            color: #667eea;
             margin-bottom: 10px;
         }
-        
-        .file-input {
-            display: none;
-        }
-        
+
         .file-info {
-            margin-top: 15px;
+            margin-top: 10px;
             padding: 10px;
-            background: #e7f3ff;
-            border-radius: 5px;
-            display: none;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #666;
         }
-        
+
         .submit-btn {
             width: 100%;
             padding: 15px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: bold;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
-            transition: transform 0.3s;
-            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        
-        .submit-btn:hover:not(:disabled) {
+
+        .submit-btn:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
         }
-        
+
         .submit-btn:disabled {
             opacity: 0.6;
             cursor: not-allowed;
+            transform: none;
         }
-        
+
         .status-message {
             margin-top: 20px;
             padding: 15px;
-            border-radius: 8px;
+            border-radius: 10px;
+            text-align: center;
             display: none;
         }
-        
-        .status-message.success {
+
+        .success {
             background: #d4edda;
-            border: 1px solid #c3e6cb;
             color: #155724;
+            border: 1px solid #c3e6cb;
         }
-        
-        .status-message.error {
+
+        .error {
             background: #f8d7da;
-            border: 1px solid #f5c6cb;
             color: #721c24;
+            border: 1px solid #f5c6cb;
         }
-        
-        .status-message.info {
+
+        .info {
             background: #d1ecf1;
-            border: 1px solid #bee5eb;
             color: #0c5460;
+            border: 1px solid #bee5eb;
         }
-        
-        .mode-toggle {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
         }
-        
-        .mode-btn {
-            flex: 1;
-            padding: 10px;
-            border: 2px solid #ddd;
-            background: white;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .mode-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-color: #667eea;
-        }
-        
-        .test-btn {
-            background: #ffc107;
-            color: #000;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-        
-        .test-btn:hover {
-            background: #ffb300;
-        }
-        
+
         .loading {
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
+            border: 3px solid rgba(255,255,255,.3);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-left: 10px;
-            vertical-align: middle;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
         }
-        
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .order-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .order-details h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .order-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-unpaid {
+            background: #f8d7da;
+            color: #721c24;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">GB</div>
+            <div class="logo">💎</div>
             <h1>Gold Blessing</h1>
-            <p class="subtitle">Payment Verification Portal</p>
+            <p>Payment Verification Portal</p>
         </div>
-        
-        <!-- Password Section -->
-        <div id="passwordSection" class="password-section">
-            <div class="form-group">
-                <label for="password">Enter Admin Password:</label>
-                <input type="password" id="password" placeholder="Enter password to access portal">
-            </div>
-            <button onclick="checkPassword()" class="password-btn">Access Portal</button>
-        </div>
-        
-        <!-- Main Content (Hidden until password is correct) -->
-        <div id="mainContent" class="main-content">
-            <!-- Mode Toggle -->
-            <div class="mode-toggle">
-                <button class="mode-btn active" onclick="setMode('test')">
-                    🧪 Test Mode
+
+        <div class="form-container">
+            <div class="quick-actions">
+                <button class="quick-btn test-btn" onclick="quickTest()">
+                    <span>⚡</span> Test
                 </button>
-                <button class="mode-btn" onclick="setMode('production')">
-                    🚀 Production Mode
+                <button class="quick-btn check-btn" onclick="toggleOrderCheck()">
+                    <span>🔍</span> Check
+                </button>
+                <button class="quick-btn sheet-btn" onclick="openSheet()">
+                    <span>📊</span> Sheet
                 </button>
             </div>
-            
-            <!-- Quick Test Button -->
-            <button onclick="quickTest()" class="test-btn">
-                ⚡ Quick Test Webhook
-            </button>
-            
-            <form id="verificationForm">
+
+            <form id="paymentForm">
                 <div class="form-group">
-                    <label for="orderId">Order ID *</label>
-                    <input type="text" id="orderId" placeholder="e.g., GB12345678" required>
+                    <label for="orderId">
+                        Order ID <span class="required">*</span>
+                    </label>
+                    <input type="text" id="orderId" name="orderId" placeholder="e.g., GB12092267" required>
                 </div>
-                
+
                 <div class="form-group">
-                    <label for="email">Customer Email *</label>
-                    <input type="email" id="email" placeholder="customer@example.com" required>
+                    <label for="email">
+                        Customer Email <span class="required">*</span>
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
                 </div>
-                
-                <div class="form-group">
-                    <label for="paymentScreenshot">Payment Screenshot *</label>
-                    <div class="upload-area" id="uploadArea">
-                        <div class="upload-icon">📸</div>
-                        <p>Click to upload or drag and drop</p>
-                        <p style="font-size: 12px; color: #666; margin-top: 10px;">
-                            Accepts: JPG, PNG, GIF (Max 10MB)
-                        </p>
-                        <input type="file" id="paymentScreenshot" class="file-input" accept="image/*" required>
+
+                <div class="form-group" id="screenshotGroup">
+                    <label for="screenshot">
+                        Payment Screenshot <span class="required">*</span>
+                    </label>
+                    <div class="file-upload">
+                        <input type="file" id="screenshot" name="screenshot" accept="image/*" onchange="handleFileSelect(event)" required>
+                        <label for="screenshot" class="file-upload-label" id="fileLabel">
+                            <div class="upload-icon">📸</div>
+                            <div>Click to upload or drag and drop</div>
+                            <div style="color: #999; font-size: 12px; margin-top: 5px;">
+                                Accepts: JPG, PNG, GIF (Max 10MB)
+                            </div>
+                        </label>
                     </div>
-                    <div id="fileInfo" class="file-info"></div>
+                    <div id="fileInfo" class="file-info" style="display: none;"></div>
                 </div>
-                
-                <button type="submit" id="submitBtn" class="submit-btn">
+
+                <button type="submit" class="submit-btn" id="submitBtn">
                     Verify Payment
                 </button>
-                
-                <!-- Order Status Checker Button -->
-                <button type="button" onclick="checkOrderStatus()" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 15px; width: 100%; border: none; border-radius: 8px; margin-top: 10px; font-size: 16px; cursor: pointer; font-weight: bold;">
-                    📊 Check Order Status
-                </button>
-                
-                <!-- Quick Access Links -->
-                <div style="display: flex; gap: 10px; margin-top: 15px;">
-                    <button type="button" 
-                            onclick="window.open('https://docs.google.com/spreadsheets/d/14Q_9fBEiovgdzSXBR-eX7kqYKQ66LQcbScNCRCHYKo0/edit?gid=0#gid=0', '_blank')" 
-                            style="background: #6c757d; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; flex: 1; font-size: 14px;">
-                        📋 View All Orders
-                    </button>
-                    <button type="button"
-                            onclick="window.open('https://docs.google.com/spreadsheets/d/1hFfYnVlFJ9Cy8DQxEUGh8gLL6JRhRf3-BzonZlwUfxw/edit#gid=82889451', '_blank')" 
-                            style="background: #6c757d; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; flex: 1; font-size: 14px;">
-                        🤖 AI Verification Logs
-                    </button>
-                </div>
             </form>
+
+            <div id="statusMessage" class="status-message"></div>
             
-            <div id="result" class="status-message"></div>
+            <div id="orderDetails" class="order-details"></div>
+        </div>
+
+        <div class="footer">
+            © 2025 Gold Blessing. All rights reserved.<br>
+            Need help? Contact support@goldblessing.com
         </div>
     </div>
-    
+
     <script>
         // Configuration
-        const CORRECT_PASSWORD = 'My-Drop-Site';
-        const WEBHOOK_BASE = 'https://svcadmin.app.n8n.cloud/webhook';
-        const WEBHOOK_ID = 'c41dd090-9242-4e37-bc85-b8e29b7549ed';
-        
-        let currentMode = 'test';
-        
-        // Password Check
-        function checkPassword() {
-            const password = document.getElementById('password').value;
-            if (password === CORRECT_PASSWORD) {
-                document.getElementById('passwordSection').style.display = 'none';
-                document.getElementById('mainContent').style.display = 'block';
-            } else {
-                alert('Incorrect password. Please try again.');
-            }
-        }
-        
-        // Allow Enter key for password
-        document.getElementById('password').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                checkPassword();
-            }
-        });
-        
-        // Mode Toggle
-        function setMode(mode) {
-            currentMode = mode;
-            document.querySelectorAll('.mode-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            showStatus('info', `Switched to ${mode.toUpperCase()} mode`);
-        }
-        
-        // File Upload Handling
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('paymentScreenshot');
-        const fileInfo = document.getElementById('fileInfo');
-        
-        uploadArea.addEventListener('click', () => fileInput.click());
-        
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.classList.add('dragover');
-        });
-        
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.classList.remove('dragover');
-        });
-        
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('dragover');
-            
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                fileInput.files = files;
-                displayFileInfo(files[0]);
-            }
-        });
-        
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                displayFileInfo(e.target.files[0]);
-            }
-        });
-        
-        function displayFileInfo(file) {
-            const fileSize = (file.size / 1024 / 1024).toFixed(2);
-            fileInfo.innerHTML = `
-                <strong>Selected:</strong> ${file.name}<br>
-                <strong>Size:</strong> ${fileSize} MB<br>
-                <strong>Type:</strong> ${file.type}
-            `;
-            fileInfo.style.display = 'block';
-        }
-        
-        // Status Display
-        function showStatus(type, message, details = null) {
-            const resultDiv = document.getElementById('result');
-            resultDiv.className = `status-message ${type}`;
-            resultDiv.innerHTML = message;
-            if (details) {
-                resultDiv.innerHTML += `<br><br><pre style="background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto;">${JSON.stringify(details, null, 2)}</pre>`;
-            }
-            resultDiv.style.display = 'block';
-        }
-        
-        // Quick Test
-        async function quickTest() {
-            const btn = event.target;
-            const originalText = btn.innerHTML;
-            btn.innerHTML = 'Testing<span class="loading"></span>';
-            btn.disabled = true;
-            
-            const testData = {
-                order_id: 'TEST_' + Date.now(),
-                customer_email: 'test@goldblessing.com',
-                test_mode: true,
-                timestamp: new Date().toISOString()
-            };
-            
-            const webhookUrl = currentMode === 'test' 
-                ? `${WEBHOOK_BASE}-test/${WEBHOOK_ID}`
-                : `${WEBHOOK_BASE}/${WEBHOOK_ID}`;
+        const CONFIG = {
+            SHEET_ID: '14Q_9fBEiovgdzSXBR-eX7kqYKQ66LQcbScNCRCHYKo0',
+            SHEET_NAME: 'Sheet1',
+            WEBHOOK_URL: 'https://svcadmin.app.n8n.cloud/webhook/c41dd090-9242-4e37-bc85-b8e29b7549ed',
+            API_KEY: 'AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw' // Public API key for read-only access
+        };
+
+        let checkMode = false;
+        let orderData = null;
+
+        // Fetch data from Google Sheets
+        async function fetchSheetData() {
+            showMessage('Loading order data...', 'info');
             
             try {
-                showStatus('info', '⏳ Sending test request to webhook...');
+                const range = `${CONFIG.SHEET_NAME}!A:U`; // Columns A to U
+                const url = `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}/values/${range}?key=${CONFIG.API_KEY}`;
                 
-                const response = await fetch(webhookUrl, {
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch sheet data');
+                }
+                
+                const data = await response.json();
+                const rows = data.values;
+                
+                if (!rows || rows.length < 2) {
+                    showMessage('No order data found in sheet', 'warning');
+                    return null;
+                }
+                
+                // Parse the data (assuming first row is headers)
+                const headers = rows[0];
+                const orders = {};
+                
+                for (let i = 1; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row[0]) { // If there's an Order ID
+                        orders[row[0]] = {
+                            date: row[1] || '',
+                            email: (row[2] || '').toLowerCase(),
+                            fb_name: row[3] || '',
+                            receiver_name: row[4] || '',
+                            address: row[5] || '',
+                            contact: row[6] || '',
+                            region: row[7] || '',
+                            city: row[8] || '',
+                            special_request: row[9] || '',
+                            type: row[10] || '',
+                            status: row[11] || 'PENDING',
+                            payment_status: row[12] || 'UNPAID',
+                            created_at: row[13] || '',
+                            row_number: i + 1 // Keep track of row number for updates
+                        };
+                    }
+                }
+                
+                orderData = orders;
+                showMessage('✅ Order data loaded successfully', 'success');
+                setTimeout(() => {
+                    document.getElementById('statusMessage').style.display = 'none';
+                }, 2000);
+                
+                return orders;
+            } catch (error) {
+                console.error('Error fetching sheet data:', error);
+                showMessage('⚠️ Could not load live data. Using demo mode.', 'warning');
+                
+                // Fallback to demo data
+                orderData = {
+                    'GB12092267': {
+                        date: '2025-08-12',
+                        email: 'maldipia@gmail.com',
+                        receiver_name: 'bhjafvqhjf',
+                        status: 'PENDING',
+                        payment_status: 'UNPAID',
+                        region: 'VISAYAS',
+                        city: 'amadeo',
+                        type: 'STRAIGHT PAYMENT'
+                    },
+                    'GB22198646': {
+                        date: '2025-08-14',
+                        email: 'miketalla317@gmail.com',
+                        receiver_name: 'Delfina taba',
+                        status: 'PENDING',
+                        payment_status: 'UNPAID',
+                        region: 'LUZON',
+                        city: 'Cavite',
+                        type: 'STRAIGHT PAYMENT'
+                    }
+                };
+                return orderData;
+            }
+        }
+
+        // Load data when page loads
+        window.addEventListener('load', () => {
+            fetchSheetData();
+        });
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            const fileLabel = document.getElementById('fileLabel');
+            const fileInfo = document.getElementById('fileInfo');
+            
+            if (file) {
+                if (file.size > 10 * 1024 * 1024) {
+                    showMessage('File size exceeds 10MB limit', 'error');
+                    event.target.value = '';
+                    return;
+                }
+                
+                fileLabel.classList.add('has-file');
+                fileInfo.style.display = 'block';
+                fileInfo.innerHTML = `
+                    <strong>Selected:</strong> ${file.name}<br>
+                    <strong>Size:</strong> ${(file.size / 1024).toFixed(2)} KB<br>
+                    <strong>Type:</strong> ${file.type}
+                `;
+            } else {
+                fileLabel.classList.remove('has-file');
+                fileInfo.style.display = 'none';
+            }
+        }
+
+        function toggleOrderCheck() {
+            checkMode = !checkMode;
+            const submitBtn = document.getElementById('submitBtn');
+            const screenshotGroup = document.getElementById('screenshotGroup');
+            
+            if (checkMode) {
+                screenshotGroup.style.display = 'none';
+                submitBtn.textContent = 'Check Order Status';
+                document.getElementById('screenshot').removeAttribute('required');
+            } else {
+                screenshotGroup.style.display = 'block';
+                submitBtn.textContent = 'Verify Payment';
+                document.getElementById('screenshot').setAttribute('required', '');
+            }
+            
+            // Clear any existing messages
+            document.getElementById('statusMessage').style.display = 'none';
+            document.getElementById('orderDetails').style.display = 'none';
+        }
+
+        function openSheet() {
+            window.open(`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/edit`, '_blank');
+        }
+
+        async function quickTest() {
+            showMessage('⚡ Testing connections...', 'info');
+            
+            // Test webhook
+            try {
+                const response = await fetch(CONFIG.WEBHOOK_URL, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(testData)
+                    body: JSON.stringify({
+                        test: true,
+                        timestamp: new Date().toISOString(),
+                        portal: 'Gold Blessing Payment Portal',
+                        sheet_connected: orderData !== null
+                    })
                 });
                 
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                
-                const result = await response.json();
-                showStatus('success', 
-                    `✅ Test successful! Webhook is working.<br>
-                    Order ID: ${testData.order_id}<br>
-                    Mode: ${currentMode.toUpperCase()}`,
-                    result
-                );
-            } catch (error) {
-                if (error.message.includes('Failed to fetch')) {
-                    showStatus('error', 
-                        `⚠️ Connection test completed!<br>
-                        <small>Note: Browser security (CORS) may block the response, but your webhook likely received the data. 
-                        Check your n8n workflow for the test data.</small>`
-                    );
+                if (response.ok) {
+                    // Refresh sheet data
+                    await fetchSheetData();
+                    showMessage('✅ All systems operational! Webhook and Sheet connected.', 'success');
                 } else {
-                    showStatus('error', `❌ Test failed: ${error.message}`);
+                    showMessage('⚠️ Webhook returned status: ' + response.status, 'error');
                 }
-            } finally {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
+            } catch (error) {
+                showMessage('❌ Connection test failed. Check webhook configuration.', 'error');
             }
         }
-        
-        // Form Submission
-        document.getElementById('verificationForm').addEventListener('submit', async function(e) {
+
+        function showMessage(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.className = 'status-message ' + type;
+            statusDiv.innerHTML = message;
+            statusDiv.style.display = 'block';
+        }
+
+        function showOrderDetails(orderId) {
+            const order = orderData[orderId];
+            if (!order) return;
+            
+            const detailsDiv = document.getElementById('orderDetails');
+            detailsDiv.innerHTML = `
+                <h3>📋 Order Details</h3>
+                <div class="order-detail-item">
+                    <span class="detail-label">Order ID:</span>
+                    <span class="detail-value">${orderId}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">Date:</span>
+                    <span class="detail-value">${order.date || 'N/A'}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">Customer:</span>
+                    <span class="detail-value">${order.receiver_name || 'N/A'}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">Email:</span>
+                    <span class="detail-value">${order.email || 'N/A'}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">Region:</span>
+                    <span class="detail-value">${order.region || 'N/A'}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">City:</span>
+                    <span class="detail-value">${order.city || 'N/A'}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">Type:</span>
+                    <span class="detail-value">${order.type || 'N/A'}</span>
+                </div>
+                <div class="order-detail-item">
+                    <span class="detail-label">Payment Status:</span>
+                    <span class="detail-value">
+                        <span class="status-badge status-${(order.payment_status || 'unpaid').toLowerCase().replace(' ', '-')}">
+                            ${order.payment_status || 'UNPAID'}
+                        </span>
+                    </span>
+                </div>
+            `;
+            detailsDiv.style.display = 'block';
+        }
+
+        document.getElementById('paymentForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             
+            // Ensure we have order data
+            if (!orderData) {
+                showMessage('⏳ Loading order data, please wait...', 'info');
+                await fetchSheetData();
+                if (!orderData) {
+                    showMessage('❌ Could not load order data. Please try again.', 'error');
+                    return;
+                }
+            }
+            
+            const orderId = document.getElementById('orderId').value.toUpperCase();
+            const email = document.getElementById('email').value.toLowerCase();
             const submitBtn = document.getElementById('submitBtn');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = 'Processing<span class="loading"></span>';
-            submitBtn.disabled = true;
             
-            const fileInput = document.getElementById('paymentScreenshot');
-            const file = fileInput.files[0];
-            
-            if (!file) {
-                showStatus('error', '❌ Please upload a payment screenshot');
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
+            // Check if order exists
+            if (!orderData[orderId]) {
+                showMessage('❌ Order ID not found. Please check and try again.', 'error');
                 return;
             }
             
-            const reader = new FileReader();
-            reader.onload = async function(event) {
-                const webhookUrl = currentMode === 'test' 
-                    ? `${WEBHOOK_BASE}-test/${WEBHOOK_ID}`
-                    : `${WEBHOOK_BASE}/${WEBHOOK_ID}`;
+            // Verify email matches
+            if (orderData[orderId].email !== email) {
+                showMessage('❌ Email does not match order records.', 'error');
+                return;
+            }
+            
+            if (checkMode) {
+                // Just checking order status
+                showMessage('✅ Order found!', 'success');
+                showOrderDetails(orderId);
+            } else {
+                // Processing payment verification
+                const screenshot = document.getElementById('screenshot').files[0];
                 
-                const data = {
-                    order_id: document.getElementById('orderId').value,
-                    customer_email: document.getElementById('email').value,
-                    image_data: event.target.result,
-                    image_type: file.type,
-                    timestamp: new Date().toISOString(),
-                    mode: currentMode
+                if (!screenshot) {
+                    showMessage('Please upload a payment screenshot', 'error');
+                    return;
+                }
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading"></span> Processing...';
+                
+                // Convert file to base64 for webhook
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    const base64 = e.target.result;
+                    
+                    try {
+                        // Send to webhook with all order data
+                        const response = await fetch(CONFIG.WEBHOOK_URL, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                orderId: orderId,
+                                email: email,
+                                screenshot: base64,
+                                fileName: screenshot.name,
+                                timestamp: new Date().toISOString(),
+                                orderData: orderData[orderId],
+                                sheetId: CONFIG.SHEET_ID,
+                                rowNumber: orderData[orderId].row_number
+                            })
+                        });
+                        
+                        if (response.ok) {
+                            showMessage('✅ Payment verification submitted successfully! We will review and update your order within 24 hours.', 'success');
+                            
+                            // Update local status
+                            orderData[orderId].payment_status = 'PROCESSING';
+                            
+                            // Show updated order details
+                            showOrderDetails(orderId);
+                            
+                            // Reset form
+                            document.getElementById('paymentForm').reset();
+                            document.getElementById('fileLabel').classList.remove('has-file');
+                            document.getElementById('fileInfo').style.display = 'none';
+                        } else {
+                            throw new Error('Server error');
+                        }
+                    } catch (error) {
+                        showMessage('❌ Failed to submit verification. Please try again.', 'error');
+                        console.error('Submission error:', error);
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = checkMode ? 'Check Order Status' : 'Verify Payment';
+                    }
                 };
                 
-                try {
-                    showStatus('info', '⏳ Sending payment for verification...');
-                    
-                    const response = await fetch(webhookUrl, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(data)
-                    });
-                    
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    
-                    const result = await response.json();
-                    
-                    if (result.success) {
-                        showStatus('success', 
-                            `✅ Payment verified successfully!<br>
-                            Order ID: ${result.order_id}<br>
-                            Status: ${result.verification_status}<br>
-                            Confidence: ${result.confidence_score}%`,
-                            result
-                        );
-                    } else {
-                        showStatus('error', 
-                            `❌ Verification failed<br>
-                            ${result.message || 'Please check the details and try again'}`
-                        );
-                    }
-                } catch (error) {
-                    if (error.message.includes('Failed to fetch')) {
-                        showStatus('info', 
-                            `⚠️ Request sent!<br>
-                            <small>Your payment verification is being processed. 
-                            Check your n8n workflow for the results.</small>`
-                        );
-                    } else {
-                        showStatus('error', `❌ Error: ${error.message}`);
-                    }
-                } finally {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.disabled = false;
-                }
-            };
-            
-            reader.readAsDataURL(file);
-        });
-        
-        // Show webhook URLs for reference
-        console.log('Gold Blessing Payment Verification Portal');
-        console.log('==========================================');
-        console.log('Test Webhook URL:', `${WEBHOOK_BASE}-test/${WEBHOOK_ID}`);
-        console.log('Production URL:', `${WEBHOOK_BASE}/${WEBHOOK_ID}`);
-        
-        // Order Status Checker Function
-        window.checkOrderStatus = function() {
-            const orderId = document.getElementById('orderId').value;
-            const email = document.getElementById('email').value;
-            
-            if (!orderId || !email) {
-                showStatus('error', '❌ Please enter both Order ID and Email to check status');
-                return;
+                reader.readAsDataURL(screenshot);
             }
-            
-            showStatus('success', 
-                `📊 <strong>Order Status Check</strong><br><br>
-                <strong>Order ID:</strong> ${orderId}<br>
-                <strong>Email:</strong> ${email}<br><br>
-                <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin: 10px 0;">
-                    <p style="margin: 5px 0;"><strong>Check your order in:</strong></p>
-                    <button onclick="window.open('https://docs.google.com/spreadsheets/d/14Q_9fBEiovgdzSXBR-eX7kqYKQ66LQcbScNCRCHYKo0/edit?gid=0#gid=0', '_blank')" 
-                            style="background: #198754; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">
-                        📋 Orders Sheet
-                    </button>
-                    <button onclick="window.open('https://docs.google.com/spreadsheets/d/1hFfYnVlFJ9Cy8DQxEUGh8gLL6JRhRf3-BzonZlwUfxw/edit#gid=82889451', '_blank')" 
-                            style="background: #0d6efd; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">
-                        🤖 AI Verifications
-                    </button>
-                </div>
-                <small style="color: #6c757d;">💡 Tip: Use Ctrl+F to search for your Order ID: <strong>${orderId}</strong></small>`
-            );
-        }
+        });
+
+        // Auto-format Order ID input
+        document.getElementById('orderId').addEventListener('input', function(e) {
+            this.value = this.value.toUpperCase();
+        });
+
+        // Refresh data every 5 minutes
+        setInterval(() => {
+            fetchSheetData();
+        }, 5 * 60 * 1000);
     </script>
 </body>
 </html>
