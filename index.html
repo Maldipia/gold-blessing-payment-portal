@@ -10,7 +10,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -20,292 +20,245 @@
             align-items: center;
             padding: 20px;
         }
-
+        
         .container {
             background: white;
             border-radius: 20px;
             padding: 40px;
             max-width: 600px;
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: slideIn 0.5s ease-out;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
+        
         .header {
             text-align: center;
             margin-bottom: 30px;
         }
-
+        
         .logo {
+            display: inline-block;
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 50%;
-            margin: 0 auto 20px;
             display: flex;
             align-items: center;
             justify-content: center;
+            margin: 0 auto 20px;
             font-size: 36px;
-            color: white;
             font-weight: bold;
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            color: white;
         }
-
+        
         h1 {
             color: #333;
             font-size: 28px;
             margin-bottom: 10px;
         }
-
+        
         .subtitle {
             color: #666;
-            font-size: 14px;
+            font-size: 16px;
         }
-
-        .mode-selector {
-            display: flex;
-            gap: 10px;
+        
+        .password-section {
             margin-bottom: 30px;
-            background: #f5f5f5;
-            padding: 5px;
+            padding: 20px;
+            background: #f8f9fa;
             border-radius: 10px;
         }
-
-        .mode-btn {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            background: transparent;
-            color: #666;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-
-        .mode-btn.active {
-            background: white;
-            color: #667eea;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
+        
         .form-group {
             margin-bottom: 20px;
         }
-
+        
         label {
             display: block;
             margin-bottom: 8px;
             color: #333;
             font-weight: 500;
-            font-size: 14px;
         }
-
+        
         input[type="text"],
-        input[type="email"] {
+        input[type="email"],
+        input[type="password"] {
             width: 100%;
             padding: 12px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #ddd;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 16px;
             transition: border-color 0.3s;
         }
-
+        
         input[type="text"]:focus,
-        input[type="email"]:focus {
+        input[type="email"]:focus,
+        input[type="password"]:focus {
             outline: none;
             border-color: #667eea;
         }
-
-        .file-upload {
-            position: relative;
-            display: inline-block;
+        
+        .password-btn {
             width: 100%;
-        }
-
-        .file-upload input[type="file"] {
-            position: absolute;
-            opacity: 0;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
-        }
-
-        .file-upload-label {
-            display: block;
             padding: 12px;
-            background: #f8f9fa;
-            border: 2px dashed #dee2e6;
-            border-radius: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            color: #495057;
-        }
-
-        .file-upload-label:hover {
-            background: #e9ecef;
-            border-color: #adb5bd;
-        }
-
-        .file-upload-label.has-file {
-            background: #e8f5e9;
-            border-color: #4caf50;
-            color: #2e7d32;
-        }
-
-        .image-preview {
-            margin-top: 15px;
-            max-width: 100%;
-            border-radius: 8px;
-            display: none;
-        }
-
-        .image-preview img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 8px;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: transform 0.3s;
         }
-
-        .submit-btn:hover {
+        
+        .password-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
         }
-
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
+        
+        .main-content {
+            display: none;
         }
-
-        .quick-test-btn {
+        
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e7f3ff;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .submit-btn {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 18px;
+            font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s;
-            margin-bottom: 20px;
+            transition: transform 0.3s;
+            margin-top: 20px;
         }
-
-        .quick-test-btn:hover {
+        
+        .submit-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 165, 0, 0.4);
         }
-
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
         .status-message {
+            margin-top: 20px;
             padding: 15px;
             border-radius: 8px;
-            margin-top: 20px;
             display: none;
-            animation: fadeIn 0.5s;
         }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
+        
         .status-message.success {
             background: #d4edda;
-            color: #155724;
             border: 1px solid #c3e6cb;
+            color: #155724;
         }
-
+        
         .status-message.error {
             background: #f8d7da;
-            color: #721c24;
             border: 1px solid #f5c6cb;
+            color: #721c24;
         }
-
+        
         .status-message.info {
-            background: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeaa7;
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
         }
-
-        .mode-indicator {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-left: 10px;
+        
+        .mode-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
         }
-
-        .mode-indicator.test {
-            background: #fff3cd;
-            color: #856404;
+        
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
         }
-
-        .mode-indicator.production {
-            background: #d4edda;
-            color: #155724;
+        
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
         }
-
+        
+        .test-btn {
+            background: #ffc107;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .test-btn:hover {
+            background: #ffb300;
+        }
+        
         .loading {
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
             border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
+            animation: spin 1s linear infinite;
             margin-left: 10px;
+            vertical-align: middle;
         }
-
+        
         @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .response-details {
-            margin-top: 15px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 30px 20px;
-            }
-            
-            h1 {
-                font-size: 24px;
-            }
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -313,131 +266,196 @@
     <div class="container">
         <div class="header">
             <div class="logo">GB</div>
-            <h1>Gold Blessing
-                <span class="mode-indicator test" id="modeIndicator">TEST MODE</span>
-            </h1>
+            <h1>Gold Blessing</h1>
             <p class="subtitle">Payment Verification Portal</p>
         </div>
-
-        <div class="mode-selector">
-            <button class="mode-btn active" onclick="setMode('test')">Test Mode</button>
-            <button class="mode-btn" onclick="setMode('production')">Production Mode</button>
+        
+        <!-- Password Section -->
+        <div id="passwordSection" class="password-section">
+            <div class="form-group">
+                <label for="password">Enter Admin Password:</label>
+                <input type="password" id="password" placeholder="Enter password to access portal">
+            </div>
+            <button onclick="checkPassword()" class="password-btn">Access Portal</button>
         </div>
-
-        <button class="quick-test-btn" id="quickTestBtn" onclick="quickTest()">
-            🚀 Quick Test (No Image Required)
-        </button>
-
-        <form id="verificationForm">
-            <div class="form-group">
-                <label for="orderId">Order ID</label>
-                <input type="text" id="orderId" name="orderId" value="GB12345678" required>
+        
+        <!-- Main Content (Hidden until password is correct) -->
+        <div id="mainContent" class="main-content">
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="setMode('test')">
+                    🧪 Test Mode
+                </button>
+                <button class="mode-btn" onclick="setMode('production')">
+                    🚀 Production Mode
+                </button>
             </div>
-
-            <div class="form-group">
-                <label for="customerEmail">Customer Email</label>
-                <input type="email" id="customerEmail" name="customerEmail" value="test@goldblessing.com" required>
-            </div>
-
-            <div class="form-group">
-                <label for="paymentScreenshot">Payment Screenshot</label>
-                <div class="file-upload">
-                    <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*" onchange="handleFileSelect(event)">
-                    <label for="paymentScreenshot" class="file-upload-label" id="fileLabel">
-                        📷 Click to upload payment screenshot
-                    </label>
-                </div>
-                <div class="image-preview" id="imagePreview">
-                    <img id="previewImg" src="" alt="Payment screenshot preview">
-                </div>
-            </div>
-
-            <button type="submit" class="submit-btn" id="submitBtn">
-                Verify Payment
+            
+            <!-- Quick Test Button -->
+            <button onclick="quickTest()" class="test-btn">
+                ⚡ Quick Test Webhook
             </button>
-        </form>
-
-        <div class="status-message" id="statusMessage"></div>
-        <div class="response-details" id="responseDetails" style="display: none;"></div>
+            
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="orderId">Order ID *</label>
+                    <input type="text" id="orderId" placeholder="e.g., GB12345678" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Customer Email *</label>
+                    <input type="email" id="email" placeholder="customer@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentScreenshot">Payment Screenshot *</label>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📸</div>
+                        <p>Click to upload or drag and drop</p>
+                        <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                            Accepts: JPG, PNG, GIF (Max 10MB)
+                        </p>
+                        <input type="file" id="paymentScreenshot" class="file-input" accept="image/*" required>
+                    </div>
+                    <div id="fileInfo" class="file-info"></div>
+                </div>
+                
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    Verify Payment
+                </button>
+                
+                <!-- Order Status Checker Button -->
+                <button type="button" onclick="checkOrderStatus()" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 15px; width: 100%; border: none; border-radius: 8px; margin-top: 10px; font-size: 16px; cursor: pointer; font-weight: bold;">
+                    📊 Check Order Status
+                </button>
+                
+                <!-- Quick Access Links -->
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button type="button" 
+                            onclick="window.open('https://docs.google.com/spreadsheets/d/14Q_9fBEiovgdzSXBR-eX7kqYKQ66LQcbScNCRCHYKo0/edit?gid=0#gid=0', '_blank')" 
+                            style="background: #6c757d; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; flex: 1; font-size: 14px;">
+                        📋 View All Orders
+                    </button>
+                    <button type="button"
+                            onclick="window.open('https://docs.google.com/spreadsheets/d/1hFfYnVlFJ9Cy8DQxEUGh8gLL6JRhRf3-BzonZlwUfxw/edit#gid=82889451', '_blank')" 
+                            style="background: #6c757d; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; flex: 1; font-size: 14px;">
+                        🤖 AI Verification Logs
+                    </button>
+                </div>
+            </form>
+            
+            <div id="result" class="status-message"></div>
+        </div>
     </div>
-
+    
     <script>
-        let currentMode = 'test';
+        // Configuration
+        const CORRECT_PASSWORD = 'My-Drop-Site';
         const WEBHOOK_BASE = 'https://svcadmin.app.n8n.cloud/webhook';
         const WEBHOOK_ID = 'c41dd090-9242-4e37-bc85-b8e29b7549ed';
-
+        
+        let currentMode = 'test';
+        
+        // Password Check
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            if (password === CORRECT_PASSWORD) {
+                document.getElementById('passwordSection').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+            } else {
+                alert('Incorrect password. Please try again.');
+            }
+        }
+        
+        // Allow Enter key for password
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+        
+        // Mode Toggle
         function setMode(mode) {
             currentMode = mode;
             document.querySelectorAll('.mode-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             event.target.classList.add('active');
-
-            const indicator = document.getElementById('modeIndicator');
-            if (mode === 'test') {
-                indicator.textContent = 'TEST MODE';
-                indicator.className = 'mode-indicator test';
-                document.getElementById('quickTestBtn').style.display = 'block';
-            } else {
-                indicator.textContent = 'PRODUCTION';
-                indicator.className = 'mode-indicator production';
-                document.getElementById('quickTestBtn').style.display = 'block';
-            }
+            showStatus('info', `Switched to ${mode.toUpperCase()} mode`);
         }
-
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            const fileLabel = document.getElementById('fileLabel');
-            const imagePreview = document.getElementById('imagePreview');
-            const previewImg = document.getElementById('previewImg');
-
-            if (file) {
-                fileLabel.textContent = `✅ ${file.name}`;
-                fileLabel.classList.add('has-file');
-
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    previewImg.src = e.target.result;
-                    imagePreview.style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function showStatus(type, message, details = null) {
-            const statusDiv = document.getElementById('statusMessage');
-            const detailsDiv = document.getElementById('responseDetails');
+        
+        // File Upload Handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('paymentScreenshot');
+        const fileInfo = document.getElementById('fileInfo');
+        
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
             
-            statusDiv.className = `status-message ${type}`;
-            statusDiv.innerHTML = message;
-            statusDiv.style.display = 'block';
-
-            if (details) {
-                detailsDiv.textContent = JSON.stringify(details, null, 2);
-                detailsDiv.style.display = 'block';
-            } else {
-                detailsDiv.style.display = 'none';
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                displayFileInfo(files[0]);
             }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                displayFileInfo(e.target.files[0]);
+            }
+        });
+        
+        function displayFileInfo(file) {
+            const fileSize = (file.size / 1024 / 1024).toFixed(2);
+            fileInfo.innerHTML = `
+                <strong>Selected:</strong> ${file.name}<br>
+                <strong>Size:</strong> ${fileSize} MB<br>
+                <strong>Type:</strong> ${file.type}
+            `;
+            fileInfo.style.display = 'block';
         }
-
+        
+        // Status Display
+        function showStatus(type, message, details = null) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = `status-message ${type}`;
+            resultDiv.innerHTML = message;
+            if (details) {
+                resultDiv.innerHTML += `<br><br><pre style="background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto;">${JSON.stringify(details, null, 2)}</pre>`;
+            }
+            resultDiv.style.display = 'block';
+        }
+        
+        // Quick Test
         async function quickTest() {
-            const btn = document.getElementById('quickTestBtn');
+            const btn = event.target;
             const originalText = btn.innerHTML;
             btn.innerHTML = 'Testing<span class="loading"></span>';
             btn.disabled = true;
-
+            
+            const testData = {
+                order_id: 'TEST_' + Date.now(),
+                customer_email: 'test@goldblessing.com',
+                test_mode: true,
+                timestamp: new Date().toISOString()
+            };
+            
             const webhookUrl = currentMode === 'test' 
                 ? `${WEBHOOK_BASE}-test/${WEBHOOK_ID}`
                 : `${WEBHOOK_BASE}/${WEBHOOK_ID}`;
-
-            const testData = {
-                order_id: "GB" + Date.now(),
-                customer_email: "quicktest@goldblessing.com",
-                image_data: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAAAAAAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=",
-                image_type: "image/jpeg",
-                test_mode: true
-            };
-
+            
             try {
                 showStatus('info', '⏳ Sending test request to webhook...');
                 
@@ -448,11 +466,11 @@
                     },
                     body: JSON.stringify(testData)
                 });
-
+                
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-
+                
                 const result = await response.json();
                 showStatus('success', 
                     `✅ Test successful! Webhook is working.<br>
@@ -475,40 +493,43 @@
                 btn.disabled = false;
             }
         }
-
+        
+        // Form Submission
         document.getElementById('verificationForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-
+            
             const submitBtn = document.getElementById('submitBtn');
             const originalText = submitBtn.innerHTML;
             submitBtn.innerHTML = 'Processing<span class="loading"></span>';
             submitBtn.disabled = true;
-
+            
             const fileInput = document.getElementById('paymentScreenshot');
             const file = fileInput.files[0];
-
+            
             if (!file) {
                 showStatus('error', '❌ Please upload a payment screenshot');
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
                 return;
             }
-
+            
             const reader = new FileReader();
             reader.onload = async function(event) {
                 const webhookUrl = currentMode === 'test' 
                     ? `${WEBHOOK_BASE}-test/${WEBHOOK_ID}`
                     : `${WEBHOOK_BASE}/${WEBHOOK_ID}`;
-
+                
                 const data = {
                     order_id: document.getElementById('orderId').value,
-                    customer_email: document.getElementById('customerEmail').value,
+                    customer_email: document.getElementById('email').value,
                     image_data: event.target.result,
-                    image_type: file.type
+                    image_type: file.type,
+                    timestamp: new Date().toISOString(),
+                    mode: currentMode
                 };
-
+                
                 try {
-                    showStatus('info', '⏳ Verifying payment...');
+                    showStatus('info', '⏳ Sending payment for verification...');
                     
                     const response = await fetch(webhookUrl, {
                         method: 'POST',
@@ -517,26 +538,25 @@
                         },
                         body: JSON.stringify(data)
                     });
-
+                    
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
                     }
-
+                    
                     const result = await response.json();
                     
-                    if (result.verification_status === 'APPROVED') {
+                    if (result.success) {
                         showStatus('success', 
-                            `✅ Payment Verified Successfully!<br>
-                            Transaction ID: ${result.transaction_id}<br>
-                            Amount: ${result.amount}<br>
-                            Method: ${result.payment_method}`,
+                            `✅ Payment verified successfully!<br>
+                            Order ID: ${result.order_id}<br>
+                            Status: ${result.verification_status}<br>
+                            Confidence: ${result.confidence_score}%`,
                             result
                         );
                     } else {
                         showStatus('error', 
-                            `❌ Verification Failed<br>
-                            ${result.message || 'Please check the payment details'}`,
-                            result
+                            `❌ Verification failed<br>
+                            ${result.message || 'Please check the details and try again'}`
                         );
                     }
                 } catch (error) {
@@ -554,15 +574,44 @@
                     submitBtn.disabled = false;
                 }
             };
-
+            
             reader.readAsDataURL(file);
         });
-
+        
         // Show webhook URLs for reference
         console.log('Gold Blessing Payment Verification Portal');
         console.log('==========================================');
         console.log('Test Webhook URL:', `${WEBHOOK_BASE}-test/${WEBHOOK_ID}`);
         console.log('Production URL:', `${WEBHOOK_BASE}/${WEBHOOK_ID}`);
+        
+        // Order Status Checker Function
+        window.checkOrderStatus = function() {
+            const orderId = document.getElementById('orderId').value;
+            const email = document.getElementById('email').value;
+            
+            if (!orderId || !email) {
+                showStatus('error', '❌ Please enter both Order ID and Email to check status');
+                return;
+            }
+            
+            showStatus('success', 
+                `📊 <strong>Order Status Check</strong><br><br>
+                <strong>Order ID:</strong> ${orderId}<br>
+                <strong>Email:</strong> ${email}<br><br>
+                <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin: 10px 0;">
+                    <p style="margin: 5px 0;"><strong>Check your order in:</strong></p>
+                    <button onclick="window.open('https://docs.google.com/spreadsheets/d/14Q_9fBEiovgdzSXBR-eX7kqYKQ66LQcbScNCRCHYKo0/edit?gid=0#gid=0', '_blank')" 
+                            style="background: #198754; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">
+                        📋 Orders Sheet
+                    </button>
+                    <button onclick="window.open('https://docs.google.com/spreadsheets/d/1hFfYnVlFJ9Cy8DQxEUGh8gLL6JRhRf3-BzonZlwUfxw/edit#gid=82889451', '_blank')" 
+                            style="background: #0d6efd; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">
+                        🤖 AI Verifications
+                    </button>
+                </div>
+                <small style="color: #6c757d;">💡 Tip: Use Ctrl+F to search for your Order ID: <strong>${orderId}</strong></small>`
+            );
+        }
     </script>
 </body>
 </html>
